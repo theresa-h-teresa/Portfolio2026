@@ -1,6 +1,7 @@
 import { useState, type ComponentType } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { type JournalismCardKey } from '../data/journalism'
+import { track } from '../lib/analytics'
 import { WorkSamples } from './journalism/WorkSamples'
 import { PortfolioDropdown } from './journalism/PortfolioDropdown'
 import { AboutMeCard } from './journalism/cards/AboutMeCard'
@@ -39,7 +40,12 @@ export function Journalism() {
 
       <div className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
         <WorkSamples />
-        <PortfolioDropdown onSelect={setActiveCard} />
+        <PortfolioDropdown
+          onSelect={(key) => {
+            setActiveCard(key)
+            track('open_journalism_card', { card: key })
+          }}
+        />
       </div>
 
       {ActiveCardComponent && <ActiveCardComponent onClose={() => setActiveCard(null)} />}

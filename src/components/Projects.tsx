@@ -3,6 +3,7 @@ import { projects, type ProjectItem } from '../data/content'
 import { SkillPill } from './SkillPill'
 import { PlaceholderImage } from './PlaceholderImage'
 import { withBase } from '../lib/url'
+import { track } from '../lib/analytics'
 import { SoundCloudsCard } from './projects/cards/SoundCloudsCard'
 import { JobMamaCard } from './projects/cards/JobMamaCard'
 import { ChangiCard } from './projects/cards/ChangiCard'
@@ -75,7 +76,14 @@ export function Projects() {
           <ProjectCard
             key={item.title}
             item={item}
-            onOpenCard={hasDetailCard ? () => setOpenCard(item.title) : undefined}
+            onOpenCard={
+              hasDetailCard
+                ? () => {
+                    setOpenCard(item.title)
+                    track('open_case_study', { project: item.title })
+                  }
+                : undefined
+            }
           />
         )
       })}

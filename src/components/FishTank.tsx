@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import { ArrowUp } from 'lucide-react'
 import { withBase } from '../lib/url'
 import { setTankBroken } from '../lib/tankStore'
+import { track } from '../lib/analytics'
 import { BETTA } from '../data/bettaSprite'
 
 // A fish tank banner with three bettas cut out of my painting (each a random size).
@@ -639,6 +640,7 @@ export function FishTank() {
   const shatter = useCallback(() => {
     const tank = tankRef.current
     if (!tank || phaseRef.current !== 'intact') return
+    track('tank_shattered')
     const rect = tank.getBoundingClientRect()
     // Switch worlds now (not on the next render) so the loop never clamps screen
     // coordinates to the tank's bounds for a frame.
