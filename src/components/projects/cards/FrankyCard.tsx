@@ -9,16 +9,28 @@ import {
   type CaseImageInput,
 } from './CaseStudyParts'
 
-// Screenshots (close-ups and one full screen) are from the playable web prototype, in public/Franky/.
+// Screenshots are in public/Franky/: close-*.jpg and proto-*.jpg come from Prototype 1,
+// p2-*.jpg are phone screens from Prototype 2's preview, paired side by side.
 // To add the personas, drop the image into public/Franky/ and add it to problemImages.
 
 const dir = '/Franky'
 
-// The playable prototype (a claude.ai artifact). The grown-up view is the same artifact with #parent.
+// Prototype 2 is the version families use. Prototype 1 is a claude.ai artifact; its grown-up
+// view is the same link with #parent.
+const liveHref = 'https://franky.teresafang.net'
+const repoHref = 'https://github.com/theresa-h-teresa/Franky'
 const kidAppHref = 'https://claude.ai/artifact/R5uH2N5JrB6DaduYy9nJ2z'
 const grownUpAppHref = `${kidAppHref}#parent`
 
-const methods = ['User Interviews', 'Personas', 'Competitive Analysis', 'MVP Scoping', 'Figma Prototyping', 'Test Planning']
+const methods = [
+  'User Interviews',
+  'Personas',
+  'Competitive Analysis',
+  'MVP Scoping',
+  'Figma Prototyping',
+  'Prototype Evaluation',
+  'Remote Test Design',
+]
 const features = ['Quest Board', 'Focus Quest Mode', 'Rewards & World Building', 'Physical Quest Tokens', 'Grown-up View']
 
 const problemImages: CaseImageInput[] = [
@@ -31,13 +43,13 @@ const conceptImages: CaseImage[] = [
   },
   {
     src: `${dir}/close-quest-ready.jpg`,
-    caption: 'Dropping in a token opens Quest Ready: the objective, a 5–10 minute timer, the reward, and a tip.',
+    caption: 'Dropping in a token opens Quest Ready: the objective, the timer, the reward, and a tip.',
   },
 ]
 const kidImages: CaseImage[] = [
   {
     src: `${dir}/proto-focus.jpg`,
-    caption: 'Focus Quest Mode: a countdown, a line of story, and Franky the narrator. Friends join along the road.',
+    caption: 'Focus Quest Mode: a countdown, a line of story, and Franky the owl narrator.',
   },
   {
     src: `${dir}/close-reward.jpg`,
@@ -62,6 +74,20 @@ const grownUpImages: CaseImage[] = [
     caption: 'The grown-up dashboard: what the child is doing right now, their progress, and the quests on their board.',
   },
 ]
+const prototype2Images: CaseImage[] = [
+  {
+    src: `${dir}/p2-setup.jpg`,
+    caption: 'Prototype 2 setup: “Who’s here?”, then what Franky saves and a consent checkbox before a family code is made.',
+  },
+  {
+    src: `${dir}/p2-first-quest.jpg`,
+    caption: 'The grown-up adds a real task (and is asked to leave the child’s name out); it appears on the kid’s empty board.',
+  },
+  {
+    src: `${dir}/p2-focus-ask.jpg`,
+    caption: 'A real-time timer, and “Ask my grown-up”: I’m stuck, I have a question, I finished, or I need a break.',
+  },
+]
 
 const body = 'font-display text-base leading-snug text-ink'
 
@@ -81,8 +107,10 @@ function ChoiceList({ children }: { children: ReactNode }) {
 function PrototypeLinks() {
   return (
     <div className="flex flex-col gap-1">
-      <CaseLink href={kidAppHref}>Play the kid app</CaseLink>
-      <CaseLink href={grownUpAppHref}>Open the grown-up view</CaseLink>
+      <CaseLink href={liveHref}>Try Prototype 2 at franky.teresafang.net</CaseLink>
+      <CaseLink href={repoHref}>View the code on GitHub</CaseLink>
+      <CaseLink href={kidAppHref}>Play Prototype 1 (kid app)</CaseLink>
+      <CaseLink href={grownUpAppHref}>Open Prototype 1’s grown-up view</CaseLink>
     </div>
   )
 }
@@ -102,8 +130,8 @@ export function FrankyCard({ onClose }: { onClose: () => void }) {
             </p>
             <p className={`mt-3 ${body}`}>
               I’m the founder and product lead. I took Franky from discovery to a defined MVP: interviewing 8 students,
-              building 3 personas, and testing 2 concepts. Then I built two functional prototypes: a clickable Figma
-              prototype and a playable web app with a companion view for grown-ups.
+              building 3 personas, and testing 2 concepts. Then I built two functional prototypes. Prototype 2 is now
+              live for families at franky.teresafang.net, ready for a remote test this winter.
             </p>
             <div className="mt-3">
               <PrototypeLinks />
@@ -152,14 +180,23 @@ export function FrankyCard({ onClose }: { onClose: () => void }) {
             Dragons, Animal Crossing, and Pokémon Sleep.
           </p>
           <p className={body}>
-            Mentor feedback pushed me to cut the MVP down to one core loop: pick a quest, drop in its token, stay
-            with a short focus session, and earn a reward. Everything in the prototype exists to test that loop.
+            My hypothesis: a short, game-like quest session with a visible reward helps students start a task and
+            stay with it longer than they would on their own. The MVP has four features (a Quest Board, a 5–10 minute
+            Focus Mode, rewards placed on a world map, and quest tokens with a dock), measured by time in Focus Mode
+            without quitting, how many students start a second quest, 1–5 ratings for fun and ease, and self-reported
+            completion.
+          </p>
+          <p className={body}>
+            My mentor pushed me to cut the MVP to its core loop and treat worldbuilding, multiplayer, and a parent app
+            as later work. All three core pieces are in. I kept the world map, the owl narrator, and a grown-up view,
+            because families testing at home need a grown-up side to add real tasks, and I’ll watch whether the
+            extras get in the way.
           </p>
         </CaseStudySection>
 
         <CaseStudySection
           id="franky-kid-app"
-          heading="The Kid App"
+          heading="Prototype 1: The Kid App"
           images={kidImages}
           imageColumn
           onImageClick={setLightboxImage}
@@ -200,16 +237,12 @@ export function FrankyCard({ onClose }: { onClose: () => void }) {
               the timer and quest text read at a glance. Animations turn off for anyone who has reduced motion set
               on their device.
             </Choice>
-            <Choice title="Friends along the way.">
-              Placeholder friends join partway through a quest and walk alongside the student, to test whether company
-              helps students stay with a task.
-            </Choice>
           </ChoiceList>
         </CaseStudySection>
 
         <CaseStudySection
           id="franky-grownups"
-          heading="The Grown-up View"
+          heading="Prototype 1: The Grown-up View"
           images={grownUpImages}
           imageColumn
           onImageClick={setLightboxImage}
@@ -231,33 +264,89 @@ export function FrankyCard({ onClose }: { onClose: () => void }) {
             </Choice>
             <Choice title="A check-in, not a control panel.">
               The dashboard shows what the student is doing right now, their progress toward goals, and their world
-              as they build it, with the latest piece marked “Just placed.” It refreshes every 15 seconds and has a
-              Refresh button, which is enough to glance at.
-            </Choice>
-            <Choice title="Only what testing needs.">
-              A parent app was outside the MVP’s scope, so there are no accounts, messages, or settings: just quests,
-              progress, and the world. It shares its data with the kid app, so a quest added here appears on the
-              student’s board right away.
+              as they build it, with the latest piece marked “Just placed.” It’s built for a quick glance.
             </Choice>
           </ChoiceList>
         </CaseStudySection>
 
         <CaseStudySection
-          id="franky-prototypes"
-          heading="Prototyping & Testing"
+          id="franky-prototype-2"
+          heading="Prototype 2: Ready for Families"
+          images={prototype2Images}
+          imageColumn
+          onImageClick={setLightboxImage}
+        >
+          <p className={body}>
+            Before sending Prototype 1 to anyone, I evaluated it against my MVP plan. Every feature was built (with
+            keys standing in for the physical token), but eight gaps would have broken a test at home: only I could
+            open it, data only synced inside Claude, demo speed was on by default, made-up friends joined every
+            session, results stayed on the tester’s device, the kid and grown-up timers disagreed, example quests
+            were pre-loaded, and there was no physical token yet.
+          </p>
+          <p className={body}>
+            Prototype 2 keeps the same quest loop and fixes all of those except the token, which still needs a
+            physical dock:
+          </p>
+          <ChoiceList>
+            <Choice title="A real website.">
+              It’s live at franky.teresafang.net, works on phones, tablets, and laptops, and can be added to the home
+              screen like an app.
+            </Choice>
+            <Choice title="No accounts, just a family code.">
+              Each family gets a random code like “mossy-otter-4821”. Franky never asks for names, emails, ages, or
+              locations, a parent or guardian must consent before a code is made, and “Delete our family’s data”
+              removes everything.
+            </Choice>
+            <Choice title="Two devices, in sync.">
+              The grown-up can set up on their phone while the child uses a tablet or laptop. Data syncs through a
+              locked-down Supabase database tied to the family code.
+            </Choice>
+            <Choice title="Only real tasks.">
+              The board starts empty, the grown-up adds a first quest during setup, and finished quests move off the
+              board.
+            </Choice>
+            <Choice title="A real-time timer.">
+              Demo speed is gone, the timer keeps counting if the screen locks, and the placeholder friends are
+              removed so testers don’t mistake them for real kids.
+            </Choice>
+            <Choice title="Help without leaving the quest.">
+              “Ask my grown-up” lets a child say they’re stuck, have a question, finished, or need a break. The
+              grown-up gets a banner and a chime, and can reply “I’m on my way.”
+            </Choice>
+            <Choice title="Grown-ups set the pace.">
+              A daily quest-token limit (none, or 1 to 5) lets the Quest Board rest until tomorrow, and a quick sum
+              keeps kids out of the grown-up view.
+            </Choice>
+            <Choice title="Results without copying.">
+              Every focus attempt and its outcome is saved automatically under the family code, so the success
+              metrics come straight from real use.
+            </Choice>
+          </ChoiceList>
+        </CaseStudySection>
+
+        <CaseStudySection
+          id="franky-testing"
+          heading="Testing Plan"
           images={[]}
           imageColumn
           onImageClick={setLightboxImage}
         >
           <p className={body}>
-            I built the loop twice. The Figma prototype is a clickable path through all six quests, from the Quest
-            Board to the finished world, plus the grown-up screens. The playable web app runs it for real, with a
-            working timer, rewards that save, and keys 1–6 that stand in for the six tokens, so a keyboard-style
-            token reader can start a quest from a cardboard dock without extra code.
+            I Can Fly isn’t meeting in person this winter, so the test is remote. I Can Fly will forward one email
+            from me to families, with the Prototype 2 link and surveys for adults and kids. Each family (one adult and
+            one child, about 30 to 45 minutes) fills in a short pre-test survey, sets up a family code with 1 to 3
+            real tasks, plays through a quest on the real task, then fills in a post-test survey.
           </p>
           <p className={body}>
-            Next, I’ll test it with students through I Can Fly. Each session measures time spent in focus mode, how
-            fun students rate it, and whether they choose to start a second quest.
+            My target is 3 to 5 families. Success means kids stay in Focus Mode until the timer ends, rate it 4 or
+            higher for fun, and at least some start a second quest without being asked. The test should also settle
+            open design questions: which session length grown-ups pick, whether “Ask my grown-up” helps or pulls kids
+            out of focus, and whether the full world map is worth its complexity over a simple reward grid.
+          </p>
+          <p className={body}>
+            Prototype 2 hasn’t been tested with families yet. Next come the surveys and the recruiting email, then the
+            test itself, and one change based on what I learn. Later ideas include phone notifications for “Ask my
+            grown-up,” a physical dock and tokens, real friends and shared quests, and an AI storyteller.
           </p>
           <div className="mt-1">
             <PrototypeLinks />

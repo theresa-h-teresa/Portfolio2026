@@ -72,7 +72,7 @@ export const experience: ExperienceItem[] = [
       'Javascript',
       'WordPress',
     ],
-    href: 'https://github.gatech.edu/Expressive-Machinery-Lab/ResonantSpaces_AuthoringTool/tree/summer26',
+    href: 'https://github.com/theresa-h-teresa/Array_AuthoringTool',
   },
   {
     role: 'Product Manager',
@@ -180,7 +180,7 @@ export const projects: ProjectItem[] = [
     title: 'Franky',
     role: 'Founder & Product Lead | Independent Product Venture',
     description:
-      'A physical-digital focus companion that turns everyday tasks into quests for middle school students with ADHD. Led the product from early discovery through MVP, interviewing 8 students, developing 3 personas, and testing 2 product concepts. Drove 0→1 discovery to define MVP requirements and a product roadmap across physical and digital touchpoints, then built two functional prototypes: a clickable Figma prototype and a playable web app with a companion view for grown-ups.',
+      'A physical-digital focus companion that turns everyday tasks into quests for middle school students with ADHD. Led the product from early discovery through MVP, interviewing 8 students, developing 3 personas, and testing 2 product concepts. Drove 0→1 discovery to define MVP requirements and a product roadmap across physical and digital touchpoints, then built two functional prototypes. Prototype 2 is live for families at franky.teresafang.net, with an anonymous family code, two-device sync, and automatic session logging for a remote test with I Can Fly families.',
     skills: ['Product Discovery', 'User Research', 'Prototyping', '0→1'],
     thumbnail: '/Franky/proto-home.jpg',
   },
@@ -191,7 +191,7 @@ export const projects: ProjectItem[] = [
       'A no-code authoring platform for creating interactive audiovisual experiences through movement and spatial interaction. Worked across product, UX, and engineering to prototype computer-vision interactions and build 2D/3D simulation tools for rapid experimentation.',
     skills: ['HCI', 'Computer Vision', 'Interaction Design', 'Prototyping'],
     thumbnail: '/Sound Clouds/sc-thumb.jpg',
-    href: 'https://github.gatech.edu/Expressive-Machinery-Lab/ResonantSpaces_AuthoringTool',
+    href: 'https://github.com/theresa-h-teresa/Array_AuthoringTool',
   },
   {
     title: 'Job Mama',

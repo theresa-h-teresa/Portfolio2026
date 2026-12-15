@@ -4,7 +4,7 @@ import { JournalismModalShell } from '../../journalism/JournalismModalShell'
 import { withBase } from '../../../lib/url'
 import { CaseLink, CaseStudySection, ImageLightbox, SkillGroup, type CaseImage } from './CaseStudyParts'
 
-const repoHref = 'https://github.gatech.edu/Expressive-Machinery-Lab/ResonantSpaces_AuthoringTool'
+const repoHref = 'https://github.com/theresa-h-teresa/Array_AuthoringTool'
 
 const tools = ['Figma', 'TouchDesigner', 'Unity 2D/3D', 'LoopMidi', 'Ableton', 'Max']
 const development = ['Python', 'JavaScript', 'HTML/CSS', 'C/C#']
