@@ -1,4 +1,6 @@
 import { useEffect, useRef, type ReactNode } from 'react'
+import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { useJournalismNav } from './journalismNav'
 
 export interface JournalismNavItem {
   label: string
@@ -23,6 +25,7 @@ export function JournalismModalShell({
   children,
 }: JournalismModalShellProps) {
   const contentRef = useRef<HTMLDivElement>(null)
+  const nav = useJournalismNav()
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -95,6 +98,44 @@ export function JournalismModalShell({
             className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto px-6 py-6 md:px-10 md:py-8"
           >
             {children}
+
+            {/* Journalism cards: previous and next card, by name. */}
+            {nav && (nav.prev || nav.next) && (
+              <div className="mt-4 flex items-start justify-between gap-6 border-t border-ink/10 pt-6">
+                {nav.prev ? (
+                  <button
+                    type="button"
+                    onClick={nav.prev.onGo}
+                    className="group flex max-w-[45%] cursor-pointer flex-col items-start gap-1 text-left"
+                  >
+                    <span className="flex items-center gap-1.5 font-mono text-xs text-ink/60">
+                      <ArrowLeft className="size-4" />
+                      Previous
+                    </span>
+                    <span className="font-display text-base leading-snug text-ink underline-offset-2 transition-colors group-hover:text-accent group-hover:underline">
+                      {nav.prev.label}
+                    </span>
+                  </button>
+                ) : (
+                  <span />
+                )}
+                {nav.next && (
+                  <button
+                    type="button"
+                    onClick={nav.next.onGo}
+                    className="group flex max-w-[45%] cursor-pointer flex-col items-end gap-1 text-right"
+                  >
+                    <span className="flex items-center gap-1.5 font-mono text-xs text-ink/60">
+                      Next
+                      <ArrowRight className="size-4" />
+                    </span>
+                    <span className="font-display text-base leading-snug text-ink underline-offset-2 transition-colors group-hover:text-accent group-hover:underline">
+                      {nav.next.label}
+                    </span>
+                  </button>
+                )}
+              </div>
+            )}
           </div>
         </div>
       </div>

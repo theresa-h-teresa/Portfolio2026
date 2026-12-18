@@ -66,7 +66,8 @@ export function Sidebar() {
           })}
         </nav>
 
-        <div className="flex gap-4 text-ink">
+        {/* The journalism sticky note opens just below these icons (see PortfolioDropdown). */}
+        <div id="social-links" className="flex gap-4 text-ink">
           <a href={hero.socials.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
             <LinkedinIcon className="size-6" />
           </a>
