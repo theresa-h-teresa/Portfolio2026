@@ -172,6 +172,7 @@ export function FrankyCard({ onClose }: { onClose: () => void }) {
           id="franky-concept"
           heading="Concept & MVP"
           images={conceptImages}
+          imageColumn
           onImageClick={setLightboxImage}
         >
           <p className={body}>
